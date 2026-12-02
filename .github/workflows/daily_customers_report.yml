@@ -2,9 +2,11 @@ name: Daily Paying Customers Report
 
 on:
   schedule:
-    # Runs every day at 6:05 AM UTC — adjust to your timezone
+    # Runs every day at 5:47 AM UTC (11:47 PM Central in winter, 12:47 AM in summer)
+    # About 5.5 hours after the BME Classic Customer Tagger (12:13 AM UTC)
+    # Odd minute on purpose: GitHub delays or skips runs most often at the top of the hour
     # Use https://crontab.guru to customize the time
-    - cron: "5 6 * * *"
+    - cron: "47 5 * * *"
   workflow_dispatch: # Allows manual triggering from the GitHub UI
 
 jobs:
