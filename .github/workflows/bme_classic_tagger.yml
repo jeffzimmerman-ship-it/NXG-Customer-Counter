@@ -2,9 +2,11 @@ name: BME Classic Customer Tagger
 
 on:
   schedule:
-    # Runs every day at 5:00 AM UTC — 65 minutes before the Slack customer report (6:05 AM UTC)
+    # Runs every day at 12:13 AM UTC (6:13 PM Central in winter, 7:13 PM in summer)
+    # About 5.5 hours before the Slack customer report (5:47 AM UTC), so tagging usually finishes first even if GitHub runs late
+    # Odd minute on purpose: GitHub delays or skips runs most often at the top of the hour
     # Use https://crontab.guru to customize the time
-    - cron: "0 5 * * *"
+    - cron: "13 0 * * *"
   workflow_dispatch: # Allows manual triggering from the GitHub UI
     inputs:
       live_email:
